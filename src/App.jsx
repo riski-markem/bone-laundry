@@ -50,6 +50,106 @@ const ICONS = {
   refresh:   "M23 4v6h-6 M1 20v-6h6 M3.51 9a9 9 0 0 1 14.85-3.36L23 10 M1 14l4.64 4.36A9 9 0 0 0 20.49 15",
 };
 
+// ── Peta role → cabang & akses ────────────────────────────────────────────────
+const ROLE_MAP = {
+  'admin@bonelaundry.com':   { role:'admin',   label:'Admin',        outlet:'Semua',        canSeeAll:true  },
+  'kasir1@bonelaundry.com':  { role:'kasir1',  label:'Kasir Cabang Utama', outlet:'Cabang Utama', canSeeAll:false },
+  'kasir2@bonelaundry.com':  { role:'kasir2',  label:'Kasir Cabang 2',     outlet:'Cabang 2',     canSeeAll:false },
+};
+
+// ═══════════════════════════════════════════════════════════════════════════════
+//  LOGIN SCREEN
+// ═══════════════════════════════════════════════════════════════════════════════
+function LoginScreen({ onLogin }) {
+  const [email,    setEmail]    = useState("");
+  const [password, setPassword] = useState("");
+  const [loading,  setLoading]  = useState(false);
+  const [error,    setError]    = useState("");
+
+  const handleLogin = async () => {
+    if (!email || !password) { setError("Email dan password wajib diisi!"); return; }
+    setLoading(true);
+    setError("");
+    const { data, error: authError } = await supabase.auth.signInWithPassword({ email, password });
+    if (authError) {
+      setError("Email atau password salah. Coba lagi!");
+      setLoading(false);
+      return;
+    }
+    onLogin(data.user);
+    setLoading(false);
+  };
+
+  return (
+    <>
+      <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+      <style>{`*{box-sizing:border-box;margin:0;padding:0}html,body,#root{height:100%;width:100%;overflow:hidden}`}</style>
+      <div style={{ position:"fixed", inset:0, background:"linear-gradient(135deg,#0f2942 0%,#1a4170 100%)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Nunito',sans-serif" }}>
+        {/* Dekorasi background */}
+        <div style={{ position:"absolute", top:-80, right:-80, width:300, height:300, background:"rgba(79,195,247,0.08)", borderRadius:"50%" }}/>
+        <div style={{ position:"absolute", bottom:-60, left:-60, width:200, height:200, background:"rgba(79,195,247,0.06)", borderRadius:"50%" }}/>
+
+        <div style={{ background:"#fff", borderRadius:24, padding:40, width:"min(420px,90vw)", boxShadow:"0 24px 60px rgba(0,0,0,0.3)", position:"relative" }}>
+          {/* Logo */}
+          <div style={{ textAlign:"center", marginBottom:32 }}>
+            <div style={{ width:64, height:64, background:"linear-gradient(135deg,#4fc3f7,#0288d1)", borderRadius:16, display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 12px" }}>
+              <span style={{ fontSize:32 }}>🧺</span>
+            </div>
+            <div style={{ fontWeight:900, fontSize:22, color:"#0f2942", letterSpacing:"-0.5px" }}>BONE LAUNDRY</div>
+            <div style={{ fontSize:13, color:"#94a3b8", marginTop:4 }}>Masuk ke akun Anda</div>
+          </div>
+
+          {/* Form */}
+          <div style={{ marginBottom:16 }}>
+            <label style={{ fontSize:12, fontWeight:700, color:"#64748b", marginBottom:6, display:"block" }}>Email</label>
+            <input
+              style={{ width:"100%", padding:"11px 14px", borderRadius:10, border:"1.5px solid #dde3ea", fontSize:13, outline:"none", fontFamily:"'Nunito',sans-serif" }}
+              type="email" placeholder="contoh: kasir1@bonelaundry.com"
+              value={email} onChange={e => setEmail(e.target.value)}
+              onKeyDown={e => e.key==="Enter" && handleLogin()}
+            />
+          </div>
+          <div style={{ marginBottom:20 }}>
+            <label style={{ fontSize:12, fontWeight:700, color:"#64748b", marginBottom:6, display:"block" }}>Password</label>
+            <input
+              style={{ width:"100%", padding:"11px 14px", borderRadius:10, border:"1.5px solid #dde3ea", fontSize:13, outline:"none", fontFamily:"'Nunito',sans-serif" }}
+              type="password" placeholder="••••••••"
+              value={password} onChange={e => setPassword(e.target.value)}
+              onKeyDown={e => e.key==="Enter" && handleLogin()}
+            />
+          </div>
+
+          {/* Error message */}
+          {error && (
+            <div style={{ marginBottom:16, padding:"10px 14px", background:"#fff5f5", border:"1px solid #fecaca", borderRadius:10, fontSize:13, color:"#e53935", fontWeight:600 }}>
+              ⚠️ {error}
+            </div>
+          )}
+
+          {/* Tombol Login */}
+          <button
+            onClick={handleLogin}
+            disabled={loading}
+            style={{ width:"100%", padding:"13px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#1565c0,#0288d1)", color:"#fff", fontWeight:800, fontSize:15, cursor:"pointer", opacity:loading?0.7:1, fontFamily:"'Nunito',sans-serif" }}
+          >
+            {loading ? "⏳ Memproses…" : "🔐 Masuk"}
+          </button>
+
+          {/* Info akun */}
+          <div style={{ marginTop:20, padding:"12px 14px", background:"#f0f9ff", borderRadius:10 }}>
+            <div style={{ fontSize:11, fontWeight:700, color:"#0369a1", marginBottom:6 }}>👥 Akun yang tersedia:</div>
+            {Object.entries(ROLE_MAP).map(([email, info]) => (
+              <div key={email} style={{ fontSize:11, color:"#64748b", marginBottom:2 }}>
+                <span style={{ fontWeight:700 }}>{info.label}:</span> {email}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 //  ROOT COMPONENT
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -65,6 +165,20 @@ export default function LaundryPOS() {
   const [showNewCustomer, setShowNewCustomer] = useState(false);
   const [toast, setToast]                     = useState(null);
   const [selectedOrder, setSelectedOrder]     = useState(null);
+  const [user, setUser]                       = useState(null);
+  const [authChecked, setAuthChecked]         = useState(false);
+
+  // ── cek session login saat pertama buka ──────────────────────────────────
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) setUser(session.user);
+      setAuthChecked(true);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user || null);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
 
   // ── fetch semua data dari Supabase ───────────────────────────────────────
   const fetchAll = async () => {
@@ -164,6 +278,15 @@ export default function LaundryPOS() {
     { id:"reports",   label:"Laporan",     icon:"report"     },
   ];
 
+  // ── Belum cek auth → layar kosong sebentar ───────────────────────────────
+  if (!authChecked) return null;
+
+  // ── Belum login → tampilkan Login Screen ─────────────────────────────────
+  if (!user) return <LoginScreen onLogin={setUser} />;
+
+  // ── Info role user yang sedang login ─────────────────────────────────────
+  const userInfo = ROLE_MAP[user.email] || { role:'kasir1', label:'Kasir', outlet:'Cabang Utama', canSeeAll:false };
+
   // ── Loading screen ────────────────────────────────────────────────────────
   if (loading) return (
     <>
@@ -230,12 +353,20 @@ export default function LaundryPOS() {
                 </div>
               )}
               <div style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 12px", background:"#f0f4f8", borderRadius:10 }}>
-                <div style={{ width:28, height:28, background:"#1565c0", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontWeight:800, fontSize:12 }}>A</div>
+                <div style={{ width:28, height:28, background:"#1565c0", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontWeight:800, fontSize:12 }}>
+                  {userInfo.label[0]}
+                </div>
                 <div>
-                  <div style={{ fontSize:12, fontWeight:700 }}>Admin</div>
-                  <div style={{ fontSize:10, color:"#94a3b8" }}>Cabang Utama</div>
+                  <div style={{ fontSize:12, fontWeight:700 }}>{userInfo.label}</div>
+                  <div style={{ fontSize:10, color:"#94a3b8" }}>{userInfo.outlet}</div>
                 </div>
               </div>
+              <button
+                onClick={async () => { await supabase.auth.signOut(); setUser(null); }}
+                style={{ padding:"6px 12px", borderRadius:8, border:"1.5px solid #e2e8f0", background:"#fff", fontSize:12, fontWeight:700, color:"#e53935", cursor:"pointer" }}
+              >
+                Keluar
+              </button>
             </div>
           </div>
 
