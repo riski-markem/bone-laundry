@@ -46,6 +46,9 @@ const ICONS = {
   close:     "M18 6L6 18 M6 6l12 12",
   check:     "M20 6L9 17l-5-5",
   print:     "M6 9V2h12v7 M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v8H6z",
+  settings:  "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z",
+  edit:      "M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7 M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z",
+  trash:     "M3 6h18 M19 6l-1 14H6L5 6 M8 6V4h8v2",
   alert:     "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z M12 9v4 M12 17h.01",
   refresh:   "M23 4v6h-6 M1 20v-6h6 M3.51 9a9 9 0 0 1 14.85-3.36L23 10 M1 14l4.64 4.36A9 9 0 0 0 20.49 15",
 };
@@ -82,28 +85,28 @@ function LoginScreen({ onLogin }) {
 
   return (
     <>
-      <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
       <style>{`*{box-sizing:border-box;margin:0;padding:0}html,body,#root{height:100%;width:100%;overflow:hidden}`}</style>
-      <div style={{ position:"fixed", inset:0, background:"linear-gradient(135deg,#0f2942 0%,#1a4170 100%)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Nunito',sans-serif" }}>
-        {/* Dekorasi background */}
-        <div style={{ position:"absolute", top:-80, right:-80, width:300, height:300, background:"rgba(79,195,247,0.08)", borderRadius:"50%" }}/>
-        <div style={{ position:"absolute", bottom:-60, left:-60, width:200, height:200, background:"rgba(79,195,247,0.06)", borderRadius:"50%" }}/>
+      <div style={{ position:"fixed", inset:0, background:"linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
+        <div style={{ position:"absolute", top:"10%", right:"15%", width:400, height:400, background:"radial-gradient(circle,rgba(59,130,246,0.12) 0%,transparent 70%)", borderRadius:"50%", pointerEvents:"none" }}/>
+        <div style={{ position:"absolute", bottom:"10%", left:"10%", width:300, height:300, background:"radial-gradient(circle,rgba(99,102,241,0.1) 0%,transparent 70%)", borderRadius:"50%", pointerEvents:"none" }}/>
+        <div style={{ position:"absolute", inset:0, backgroundImage:"radial-gradient(rgba(255,255,255,0.03) 1px,transparent 1px)", backgroundSize:"32px 32px", pointerEvents:"none" }}/>
 
-        <div style={{ background:"#fff", borderRadius:24, padding:40, width:"min(420px,90vw)", boxShadow:"0 24px 60px rgba(0,0,0,0.3)", position:"relative" }}>
+        <div style={{ background:"rgba(255,255,255,0.97)", borderRadius:24, padding:40, width:"min(420px,90vw)", boxShadow:"0 32px 80px rgba(0,0,0,0.4)", position:"relative", border:"1px solid rgba(255,255,255,0.1)", backdropFilter:"blur(20px)" }}>
           {/* Logo */}
           <div style={{ textAlign:"center", marginBottom:32 }}>
-            <div style={{ width:64, height:64, background:"linear-gradient(135deg,#4fc3f7,#0288d1)", borderRadius:16, display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 12px" }}>
-              <span style={{ fontSize:32 }}>🧺</span>
+            <div style={{ width:72, height:72, background:"linear-gradient(135deg,#3b82f6,#1d4ed8)", borderRadius:20, display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 14px", boxShadow:"0 8px 24px rgba(59,130,246,0.4)" }}>
+              <span style={{ fontSize:36 }}>🧺</span>
             </div>
-            <div style={{ fontWeight:900, fontSize:22, color:"#0f2942", letterSpacing:"-0.5px" }}>BONE LAUNDRY</div>
-            <div style={{ fontSize:13, color:"#94a3b8", marginTop:4 }}>Masuk ke akun Anda</div>
+            <div style={{ fontWeight:900, fontSize:24, color:"#0f172a", letterSpacing:"-0.8px" }}>BONE LAUNDRY</div>
+            <div style={{ fontSize:13, color:"#94a3b8", marginTop:4, fontWeight:500 }}>Masuk ke sistem manajemen</div>
           </div>
 
           {/* Form */}
           <div style={{ marginBottom:16 }}>
             <label style={{ fontSize:12, fontWeight:700, color:"#64748b", marginBottom:6, display:"block" }}>Email</label>
             <input
-              style={{ width:"100%", padding:"11px 14px", borderRadius:10, border:"1.5px solid #dde3ea", fontSize:13, outline:"none", fontFamily:"'Nunito',sans-serif" }}
+              style={{ width:"100%", padding:"11px 14px", borderRadius:10, border:"1.5px solid #dde3ea", fontSize:13, outline:"none", fontFamily:"'Plus Jakarta Sans',sans-serif" }}
               type="email" placeholder="contoh: kasir1@bonelaundry.com"
               value={email} onChange={e => setEmail(e.target.value)}
               onKeyDown={e => e.key==="Enter" && handleLogin()}
@@ -112,7 +115,7 @@ function LoginScreen({ onLogin }) {
           <div style={{ marginBottom:20 }}>
             <label style={{ fontSize:12, fontWeight:700, color:"#64748b", marginBottom:6, display:"block" }}>Password</label>
             <input
-              style={{ width:"100%", padding:"11px 14px", borderRadius:10, border:"1.5px solid #dde3ea", fontSize:13, outline:"none", fontFamily:"'Nunito',sans-serif" }}
+              style={{ width:"100%", padding:"11px 14px", borderRadius:10, border:"1.5px solid #dde3ea", fontSize:13, outline:"none", fontFamily:"'Plus Jakarta Sans',sans-serif" }}
               type="password" placeholder="••••••••"
               value={password} onChange={e => setPassword(e.target.value)}
               onKeyDown={e => e.key==="Enter" && handleLogin()}
@@ -130,7 +133,7 @@ function LoginScreen({ onLogin }) {
           <button
             onClick={handleLogin}
             disabled={loading}
-            style={{ width:"100%", padding:"13px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#1565c0,#0288d1)", color:"#fff", fontWeight:800, fontSize:15, cursor:"pointer", opacity:loading?0.7:1, fontFamily:"'Nunito',sans-serif" }}
+            style={{ width:"100%", padding:"13px", borderRadius:12, border:"none", background:"linear-gradient(135deg,#3b82f6,#1d4ed8)", color:"#fff", fontWeight:800, fontSize:15, cursor:"pointer", opacity:loading?0.7:1, fontFamily:"'Plus Jakarta Sans',sans-serif", boxShadow:"0 6px 20px rgba(59,130,246,0.4)", letterSpacing:"0.2px" }}
           >
             {loading ? "⏳ Memproses…" : "🔐 Masuk"}
           </button>
@@ -197,6 +200,7 @@ export default function LaundryPOS() {
       if (dataOrder) {
         setOrders(dataOrder.map(o => ({
           id:          o.id,
+          queue:       o.queue,
           customerName:o.customer_name,
           phone:       o.phone,
           serviceId:   o.service_id,
@@ -243,7 +247,7 @@ export default function LaundryPOS() {
 
   // ── styles ────────────────────────────────────────────────────────────────
   const S = {
-    app:      { display:"flex", position:"fixed", inset:0, fontFamily:"'Nunito',sans-serif", background:"#f0f4f8", color:"#1a2332", overflow:"hidden" },
+    app:      { display:"flex", position:"fixed", inset:0, fontFamily:"'Plus Jakarta Sans',sans-serif", background:"#f0f4f8", color:"#1a2332", overflow:"hidden" },
     sidebar:  { width:220, background:"linear-gradient(180deg,#0f2942 0%,#1a4170 100%)", display:"flex", flexDirection:"column", padding:"0 0 16px 0", boxShadow:"4px 0 20px rgba(0,0,0,0.15)" },
     logo:     { padding:"20px 20px 24px", borderBottom:"1px solid rgba(255,255,255,0.1)", marginBottom:8 },
     navItem:  (a) => ({ display:"flex", alignItems:"center", gap:10, padding:"10px 20px", cursor:"pointer", borderRadius:"0 20px 20px 0", marginRight:12, color:a?"#fff":"rgba(255,255,255,0.6)", background:a?"rgba(255,255,255,0.15)":"transparent", fontWeight:a?700:500, fontSize:13, transition:"all 0.2s", borderLeft:a?"3px solid #4fc3f7":"3px solid transparent" }),
@@ -261,7 +265,7 @@ export default function LaundryPOS() {
                           {background:"#e8edf2",color:"#1a2332"})
     }),
     badge:    (s) => ({ padding:"3px 10px", borderRadius:20, fontSize:11, fontWeight:700, background:(STATUS_COLOR[s]||"#94a3b8")+"22", color:STATUS_COLOR[s]||"#94a3b8" }),
-    input:    { padding:"9px 12px", borderRadius:8, border:"1.5px solid #dde3ea", fontSize:13, width:"100%", outline:"none", fontFamily:"'Nunito',sans-serif" },
+    input:    { padding:"9px 12px", borderRadius:8, border:"1.5px solid #dde3ea", fontSize:13, width:"100%", outline:"none", fontFamily:"'Plus Jakarta Sans',sans-serif" },
     label:    { fontSize:12, fontWeight:700, color:"#64748b", marginBottom:4, display:"block" },
     modal:    { position:"fixed", inset:0, background:"rgba(0,0,0,0.5)", display:"flex", alignItems:"center", justifyContent:"center", zIndex:1000, backdropFilter:"blur(4px)" },
     modalBox: { background:"#fff", borderRadius:20, padding:28, width:"min(520px,95vw)", maxHeight:"90vh", overflowY:"auto" },
@@ -269,14 +273,6 @@ export default function LaundryPOS() {
     th:       { padding:"10px 12px", textAlign:"left", background:"#f8fafc", color:"#64748b", fontWeight:700, fontSize:11, textTransform:"uppercase", letterSpacing:"0.5px", borderBottom:"2px solid #e2e8f0" },
     td:       { padding:"12px 12px", borderBottom:"1px solid #f1f5f9", verticalAlign:"middle" },
   };
-
-  const nav = [
-    { id:"dashboard", label:"Dashboard",  icon:"dashboard"  },
-    { id:"orders",    label:"Transaksi",   icon:"order"      },
-    { id:"customers", label:"Pelanggan",   icon:"customers"  },
-    { id:"inventory", label:"Inventaris",  icon:"inventory"  },
-    { id:"reports",   label:"Laporan",     icon:"report"     },
-  ];
 
   // ── Belum cek auth → layar kosong sebentar ───────────────────────────────
   if (!authChecked) return null;
@@ -286,16 +282,32 @@ export default function LaundryPOS() {
 
   // ── Info role user yang sedang login ─────────────────────────────────────
   const userInfo = ROLE_MAP[user.email] || { role:'kasir1', label:'Kasir', outlet:'Cabang Utama', canSeeAll:false };
+  const isAdmin = userInfo?.role === 'admin';
+
+  const nav = [
+    { id:"dashboard", label:"Dashboard",  icon:"dashboard",  adminOnly:false },
+    { id:"orders",    label:"Transaksi",   icon:"order",      adminOnly:false },
+    { id:"customers", label:"Pelanggan",   icon:"customers",  adminOnly:false },
+    { id:"inventory", label:"Inventaris",  icon:"inventory",  adminOnly:false },
+    { id:"reports",   label:"Laporan",     icon:"report",     adminOnly:true  },
+    { id:"settings",  label:"Pengaturan",  icon:"settings",   adminOnly:true  },
+  ].filter(n => !n.adminOnly || isAdmin);
+  const visibleOrders = isAdmin
+    ? orders
+    : orders.filter(o => o.outlet === userInfo?.outlet);
 
   // ── Loading screen ────────────────────────────────────────────────────────
   if (loading) return (
     <>
-      <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
       <style>{`*{box-sizing:border-box;margin:0;padding:0}html,body,#root{height:100%;width:100%;overflow:hidden}`}</style>
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"center", position:"fixed", inset:0, fontFamily:"'Nunito',sans-serif", flexDirection:"column", gap:12, background:"#f0f4f8" }}>
-        <div style={{ fontSize:40 }}>🧺</div>
-        <div style={{ fontWeight:800, fontSize:18, color:"#1565c0" }}>BONE LAUNDRY</div>
-        <div style={{ fontSize:13, color:"#94a3b8" }}>Memuat data dari database…</div>
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"center", position:"fixed", inset:0, fontFamily:"'Plus Jakarta Sans',sans-serif", flexDirection:"column", gap:16, background:"linear-gradient(135deg,#0f172a,#1e3a5f)" }}>
+        <div style={{ width:72, height:72, background:"linear-gradient(135deg,#3b82f6,#1d4ed8)", borderRadius:20, display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 12px 40px rgba(59,130,246,0.5)", fontSize:36 }}>🧺</div>
+        <div style={{ fontWeight:800, fontSize:22, color:"#fff", letterSpacing:"-0.5px" }}>BONE LAUNDRY</div>
+        <div style={{ fontSize:13, color:"rgba(255,255,255,0.4)", fontWeight:500 }}>Memuat data dari database…</div>
+        <div style={{ display:"flex", gap:6, marginTop:4 }}>
+          {[0,1,2].map(i => <div key={i} style={{ width:8, height:8, borderRadius:"50%", background:"#3b82f6", opacity:0.6, animation:`pulse 1.2s ease-in-out ${i*0.2}s infinite` }}/>)}
+        </div>
       </div>
     </>
   );
@@ -309,13 +321,13 @@ export default function LaundryPOS() {
         {/* ── Sidebar ── */}
         <div style={S.sidebar}>
           <div style={S.logo}>
-            <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-              <div style={{ width:36, height:36, background:"linear-gradient(135deg,#4fc3f7,#0288d1)", borderRadius:10, display:"flex", alignItems:"center", justifyContent:"center" }}>
-                <span style={{ fontSize:18 }}>🧺</span>
+            <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+              <div style={{ width:40, height:40, background:"linear-gradient(135deg,#3b82f6,#1d4ed8)", borderRadius:12, display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 4px 14px rgba(59,130,246,0.5)", flexShrink:0 }}>
+                <span style={{ fontSize:20 }}>🧺</span>
               </div>
               <div>
-                <div style={{ color:"#fff", fontSize:18, fontWeight:800, letterSpacing:"-0.5px" }}>BONE LAUNDRY</div>
-                <div style={{ color:"rgba(255,255,255,0.5)", fontSize:11, marginTop:2 }}>v2.0 · Supabase Live</div>
+                <div style={{ color:"#fff", fontSize:15, fontWeight:800, letterSpacing:"-0.3px", lineHeight:1.2 }}>BONE LAUNDRY</div>
+                <div style={{ color:"rgba(255,255,255,0.35)", fontSize:10, marginTop:2, fontWeight:500 }}>Management System</div>
               </div>
             </div>
           </div>
@@ -326,14 +338,14 @@ export default function LaundryPOS() {
               </div>
             ))}
           </div>
-          <div style={{ margin:"0 12px 8px", padding:"8px 12px", background:"rgba(255,255,255,0.08)", borderRadius:10, display:"flex", gap:8, alignItems:"center", cursor:"pointer" }} onClick={fetchAll}>
-            <Icon path={ICONS.refresh} size={14} color="rgba(255,255,255,0.5)"/>
-            <span style={{ color:"rgba(255,255,255,0.5)", fontSize:11, fontWeight:700 }}>Refresh Data</span>
+          <div style={{ margin:"0 10px 8px", padding:"10px 14px", background:"rgba(59,130,246,0.12)", borderRadius:10, display:"flex", gap:8, alignItems:"center", cursor:"pointer", border:"1px solid rgba(59,130,246,0.2)" }} onClick={fetchAll}>
+            <Icon path={ICONS.refresh} size={14} color="#60a5fa"/>
+            <span style={{ color:"#60a5fa", fontSize:12, fontWeight:700 }}>Refresh Data</span>
           </div>
           {lowStock.length > 0 && (
-            <div style={{ margin:"0 12px", padding:"10px 12px", background:"rgba(239,68,68,0.15)", borderRadius:10, display:"flex", gap:8, alignItems:"center" }}>
+            <div style={{ margin:"0 10px", padding:"10px 14px", background:"rgba(239,68,68,0.12)", borderRadius:10, display:"flex", gap:8, alignItems:"center", border:"1px solid rgba(239,68,68,0.2)" }}>
               <Icon path={ICONS.alert} size={14} color="#fca5a5"/>
-              <span style={{ color:"#fca5a5", fontSize:11, fontWeight:700 }}>{lowStock.length} stok hampir habis!</span>
+              <span style={{ color:"#fca5a5", fontSize:12, fontWeight:700 }}>{lowStock.length} stok kritis!</span>
             </div>
           )}
         </div>
@@ -342,8 +354,8 @@ export default function LaundryPOS() {
         <div style={S.main}>
           <div style={S.header}>
             <div>
-              <div style={{ fontWeight:800, fontSize:17 }}>{nav.find(n=>n.id===page)?.label}</div>
-              <div style={{ fontSize:12, color:"#94a3b8" }}>{new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div>
+              <div style={{ fontWeight:800, fontSize:18, color:"#0f172a" }}>{nav.find(n=>n.id===page)?.label}</div>
+              <div style={{ fontSize:12, color:"#94a3b8", marginTop:2, fontWeight:500 }}>{new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div>
             </div>
             <div style={{ display:"flex", gap:10, alignItems:"center" }}>
               {lowStock.length > 0 && (
@@ -352,36 +364,37 @@ export default function LaundryPOS() {
                   <div style={{ position:"absolute", top:-4, right:-4, width:14, height:14, background:"#ef4444", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:9, color:"#fff", fontWeight:800 }}>{lowStock.length}</div>
                 </div>
               )}
-              <div style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 12px", background:"#f0f4f8", borderRadius:10 }}>
-                <div style={{ width:28, height:28, background:"#1565c0", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontWeight:800, fontSize:12 }}>
+              <div style={{ display:"flex", alignItems:"center", gap:10, padding:"8px 14px", background:"#f8faff", borderRadius:12, border:"1px solid #e8edf5" }}>
+                <div style={{ width:32, height:32, background:"linear-gradient(135deg,#3b82f6,#1d4ed8)", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontWeight:800, fontSize:13, boxShadow:"0 2px 8px rgba(59,130,246,0.35)" }}>
                   {userInfo.label[0]}
                 </div>
                 <div>
-                  <div style={{ fontSize:12, fontWeight:700 }}>{userInfo.label}</div>
-                  <div style={{ fontSize:10, color:"#94a3b8" }}>{userInfo.outlet}</div>
+                  <div style={{ fontSize:12, fontWeight:700, color:"#0f172a" }}>{userInfo.label}</div>
+                  <div style={{ fontSize:10, color:"#94a3b8", fontWeight:500 }}>{userInfo.outlet}</div>
                 </div>
               </div>
               <button
                 onClick={async () => { await supabase.auth.signOut(); setUser(null); }}
-                style={{ padding:"6px 12px", borderRadius:8, border:"1.5px solid #e2e8f0", background:"#fff", fontSize:12, fontWeight:700, color:"#e53935", cursor:"pointer" }}
+                style={{ padding:"8px 14px", borderRadius:10, border:"1.5px solid #fee2e2", background:"#fff", fontSize:12, fontWeight:700, color:"#ef4444", cursor:"pointer" }}
               >
-                Keluar
+                🚪 Keluar
               </button>
             </div>
           </div>
 
           <div style={S.content}>
-            {page==="dashboard" && <Dashboard S={S} orders={orders} todayRevenue={todayRevenue} monthRevenue={monthRevenue} netProfit={netProfit} todayOrders={todayOrders} monthOrders={monthOrders} totalExpenses={totalExpenses} lowStock={lowStock} setPage={setPage} setShowNewOrder={setShowNewOrder}/>}
-            {page==="orders"    && <Orders    S={S} orders={orders} setOrders={setOrders} showNewOrder={showNewOrder} setShowNewOrder={setShowNewOrder} customers={customers} showToast={showToast} selectedOrder={selectedOrder} setSelectedOrder={setSelectedOrder} inventory={inventory} setInventory={setInventory} fetchAll={fetchAll}/>}
-            {page==="customers" && <Customers S={S} customers={customers} setCustomers={setCustomers} orders={orders} showNewCustomer={showNewCustomer} setShowNewCustomer={setShowNewCustomer} showToast={showToast} fetchAll={fetchAll}/>}
-            {page==="inventory" && <Inventory S={S} inventory={inventory} setInventory={setInventory} expenses={expenses} setExpenses={setExpenses} showNewExpense={showNewExpense} setShowNewExpense={setShowNewExpense} showToast={showToast} fetchAll={fetchAll}/>}
-            {page==="reports"   && <Reports   S={S} orders={orders} expenses={expenses} customers={customers}/>}
+            {page==="dashboard" && <Dashboard S={S} orders={visibleOrders} todayRevenue={visibleOrders.filter(o=>o.createdAt===todayStr&&o.payStatus==="Lunas").reduce((s,o)=>s+o.total,0)} monthRevenue={visibleOrders.filter(o=>o.createdAt?.startsWith(currentMonth)&&o.payStatus==="Lunas").reduce((s,o)=>s+o.total,0)} netProfit={netProfit} todayOrders={visibleOrders.filter(o=>o.createdAt===todayStr)} monthOrders={visibleOrders.filter(o=>o.createdAt?.startsWith(currentMonth))} totalExpenses={totalExpenses} lowStock={lowStock} setPage={setPage} setShowNewOrder={setShowNewOrder}/>}
+            {page==="orders"    && <Orders    S={S} orders={visibleOrders} setOrders={setOrders} showNewOrder={showNewOrder} setShowNewOrder={setShowNewOrder} customers={customers} showToast={showToast} selectedOrder={selectedOrder} setSelectedOrder={setSelectedOrder} inventory={inventory} setInventory={setInventory} fetchAll={fetchAll} isAdmin={isAdmin} defaultOutlet={userInfo?.outlet}/>}
+            {page==="customers" && <Customers S={S} customers={customers} setCustomers={setCustomers} orders={visibleOrders} showNewCustomer={showNewCustomer} setShowNewCustomer={setShowNewCustomer} showToast={showToast} fetchAll={fetchAll}/>}
+            {page==="inventory" && <Inventory S={S} inventory={inventory} setInventory={setInventory} expenses={expenses} setExpenses={setExpenses} showNewExpense={showNewExpense} setShowNewExpense={setShowNewExpense} showToast={showToast} fetchAll={fetchAll} isAdmin={isAdmin}/>}
+            {page==="reports"   && isAdmin && <Reports   S={S} orders={orders} expenses={expenses} customers={customers}/>}
+            {page==="settings"  && isAdmin && <Settings  S={S} showToast={showToast} fetchAll={fetchAll}/>}
           </div>
         </div>
 
         {/* ── Toast ── */}
         {toast && (
-          <div style={{ position:"fixed", bottom:24, right:24, padding:"12px 20px", borderRadius:12, background:toast.type==="success"?"#0d9488":"#e53935", color:"#fff", fontWeight:700, fontSize:13, boxShadow:"0 8px 24px rgba(0,0,0,0.2)", zIndex:9999, display:"flex", alignItems:"center", gap:8 }}>
+          <div style={{ position:"fixed", bottom:28, right:28, padding:"14px 22px", borderRadius:14, background:toast.type==="success"?"linear-gradient(135deg,#10b981,#059669)":"linear-gradient(135deg,#ef4444,#dc2626)", color:"#fff", fontWeight:700, fontSize:13, boxShadow:"0 12px 32px rgba(0,0,0,0.25)", zIndex:9999, display:"flex", alignItems:"center", gap:10, backdropFilter:"blur(8px)", border:"1px solid rgba(255,255,255,0.15)" }}>
             <Icon path={toast.type==="success"?ICONS.check:ICONS.alert} size={16}/>
             {toast.msg}
           </div>
@@ -481,17 +494,49 @@ function Dashboard({ S, orders, todayRevenue, monthRevenue, netProfit, todayOrde
 // ═══════════════════════════════════════════════════════════════════════════════
 //  ORDERS
 // ═══════════════════════════════════════════════════════════════════════════════
-function Orders({ S, orders, setOrders, showNewOrder, setShowNewOrder, customers, showToast, selectedOrder, setSelectedOrder, inventory, setInventory, fetchAll }) {
+function Orders({ S, orders, setOrders, showNewOrder, setShowNewOrder, customers, showToast, selectedOrder, setSelectedOrder, inventory, setInventory, fetchAll, isAdmin=true, defaultOutlet="Cabang Utama" }) {
   const [search,       setSearch]       = useState("");
   const [filterStatus, setFilterStatus] = useState("Semua");
   const [filterOutlet, setFilterOutlet] = useState("Semua");
   const [saving,       setSaving]       = useState(false);
+  const [editOrder,    setEditOrder]    = useState(null);
 
   const filtered = orders.filter(o =>
     (filterStatus==="Semua" || o.status===filterStatus) &&
     (filterOutlet==="Semua" || o.outlet===filterOutlet) &&
     (o.customerName?.toLowerCase().includes(search.toLowerCase()) || o.id?.toLowerCase().includes(search.toLowerCase()))
   );
+
+  // ── hapus order → Supabase ───────────────────────────────────────────────
+  const deleteOrder = async (id) => {
+    if (!window.confirm("Hapus order ini? Tindakan tidak bisa dibatalkan!")) return;
+    setSaving(true);
+    const { error } = await supabase.from('orders').delete().eq('id', id);
+    if (error) { showToast("Gagal hapus: " + error.message, "error"); }
+    else { await fetchAll(); showToast("Order berhasil dihapus"); }
+    setSaving(false);
+  };
+
+  // ── edit order → Supabase ─────────────────────────────────────────────────
+  const saveEditOrder = async () => {
+    if (!editOrder.customerName || !editOrder.qty) return showToast("Lengkapi data order", "error");
+    setSaving(true);
+    const { error } = await supabase.from('orders').update({
+      customer_name: editOrder.customerName,
+      phone:         editOrder.phone,
+      service_name:  editOrder.serviceName,
+      qty:           parseFloat(editOrder.qty),
+      total:         parseFloat(editOrder.total),
+      status:        editOrder.status,
+      pay_status:    editOrder.payStatus,
+      pay_method:    editOrder.payMethod,
+      outlet:        editOrder.outlet,
+      note:          editOrder.note,
+    }).eq('id', editOrder.id);
+    if (error) { showToast("Gagal edit: " + error.message, "error"); }
+    else { await fetchAll(); showToast("Order berhasil diperbarui ✓"); setEditOrder(null); }
+    setSaving(false);
+  };
 
   // ── update status → Supabase ──────────────────────────────────────────────
   const updateStatus = async (id, newStatus) => {
@@ -530,16 +575,18 @@ function Orders({ S, orders, setOrders, showNewOrder, setShowNewOrder, customers
         <select style={{ ...S.input, width:"auto" }} value={filterStatus} onChange={e => setFilterStatus(e.target.value)}>
           <option>Semua</option>{STATUSES.map(s=><option key={s}>{s}</option>)}
         </select>
-        <select style={{ ...S.input, width:"auto" }} value={filterOutlet} onChange={e => setFilterOutlet(e.target.value)}>
-          <option>Semua</option><option>Cabang Utama</option><option>Cabang 2</option>
-        </select>
+        {isAdmin && (
+          <select style={{ ...S.input, width:"auto" }} value={filterOutlet} onChange={e => setFilterOutlet(e.target.value)}>
+            <option>Semua</option><option>Cabang Utama</option><option>Cabang 2</option>
+          </select>
+        )}
         {saving && <span style={{ fontSize:12, color:"#94a3b8" }}>⏳ Menyimpan…</span>}
       </div>
 
       <div style={S.card}>
         <table style={S.table}>
           <thead>
-            <tr>{["ID Order","Pelanggan","Layanan","Qty","Total","Pembayaran","Status","Cabang","Aksi"].map(h=><th key={h} style={S.th}>{h}</th>)}</tr>
+            <tr>{["No.","ID Order","Pelanggan","Layanan","Qty","Total","Pembayaran","Status","Cabang","Aksi"].map(h=><th key={h} style={S.th}>{h}</th>)}</tr>
           </thead>
           <tbody>
             {filtered.length===0 && (
@@ -547,6 +594,7 @@ function Orders({ S, orders, setOrders, showNewOrder, setShowNewOrder, customers
             )}
             {filtered.map(o => (
               <tr key={o.id} onMouseEnter={e=>e.currentTarget.style.background="#f8fafc"} onMouseLeave={e=>e.currentTarget.style.background=""}>
+                <td style={S.td}><span style={{ fontWeight:900, color:"#fff", background:"#1565c0", borderRadius:8, padding:"2px 8px", fontSize:13 }}>{o.queue||"-"}</span></td>
                 <td style={S.td}><span style={{ fontWeight:700, color:"#1565c0", fontSize:12 }}>{o.id}</span></td>
                 <td style={S.td}>
                   <div style={{ fontWeight:700 }}>{o.customerName}</div>
@@ -567,10 +615,14 @@ function Orders({ S, orders, setOrders, showNewOrder, setShowNewOrder, customers
                       value={o.status} onChange={e => updateStatus(o.id, e.target.value)}>
                       {STATUSES.map(s=><option key={s}>{s}</option>)}
                     </select>
-                    {o.payStatus!=="Lunas" && (
+                    {o.payStatus!=="Lunas" && isAdmin && (
                       <button style={{ ...S.btn("success"), padding:"4px 8px", fontSize:11 }} onClick={() => markPaid(o.id)}>Bayar</button>
                     )}
                     <button style={{ ...S.btn(), padding:"4px 8px", fontSize:11 }} onClick={() => setSelectedOrder(o)}>📄</button>
+                    {isAdmin && <>
+                      <button style={{ ...S.btn("ghost"), padding:"4px 8px", fontSize:11 }} onClick={() => setEditOrder({...o})}>✏️</button>
+                      <button style={{ ...S.btn("danger"), padding:"4px 8px", fontSize:11 }} onClick={() => deleteOrder(o.id)}>🗑️</button>
+                    </>}
                   </div>
                 </td>
               </tr>
@@ -581,15 +633,79 @@ function Orders({ S, orders, setOrders, showNewOrder, setShowNewOrder, customers
 
       {showNewOrder  && <NewOrderModal   S={S} onClose={() => setShowNewOrder(false)} customers={customers} inventory={inventory} setInventory={setInventory} showToast={showToast} fetchAll={fetchAll}/>}
       {selectedOrder && <OrderDetailModal S={S} order={selectedOrder} onClose={() => setSelectedOrder(null)}/>}
+
+      {/* ── Modal Edit Order ── */}
+      {editOrder && (
+        <div style={S.modal} onClick={e => e.target===e.currentTarget && setEditOrder(null)}>
+          <div style={S.modalBox}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:20 }}>
+              <div style={{ fontWeight:900, fontSize:18 }}>✏️ Edit Order <span style={{ color:"#3b82f6" }}>{editOrder.id}</span></div>
+              <div style={{ cursor:"pointer" }} onClick={() => setEditOrder(null)}><Icon path={ICONS.close} size={20}/></div>
+            </div>
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
+              {[
+                ["Nama Pelanggan","customerName","text"],
+                ["No. HP","phone","text"],
+                ["Nama Layanan","serviceName","text"],
+                ["Jumlah","qty","number"],
+                ["Total (Rp)","total","number"],
+                ["No. Antrian","queue","text"],
+              ].map(([lbl,key,type]) => (
+                <div key={key}>
+                  <label style={S.label}>{lbl}</label>
+                  <input style={S.input} type={type} value={editOrder[key]||""} onChange={e => setEditOrder({...editOrder,[key]:e.target.value})}/>
+                </div>
+              ))}
+              <div>
+                <label style={S.label}>Status Cucian</label>
+                <select style={S.input} value={editOrder.status} onChange={e => setEditOrder({...editOrder,status:e.target.value})}>
+                  {STATUSES.map(s=><option key={s}>{s}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style={S.label}>Status Bayar</label>
+                <select style={S.input} value={editOrder.payStatus} onChange={e => setEditOrder({...editOrder,payStatus:e.target.value})}>
+                  <option>Belum Bayar</option><option>Lunas</option>
+                </select>
+              </div>
+              <div>
+                <label style={S.label}>Metode Bayar</label>
+                <select style={S.input} value={editOrder.payMethod} onChange={e => setEditOrder({...editOrder,payMethod:e.target.value})}>
+                  {["Tunai","QRIS","Transfer","E-Wallet"].map(m=><option key={m}>{m}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style={S.label}>Cabang</label>
+                <select style={S.input} value={editOrder.outlet} onChange={e => setEditOrder({...editOrder,outlet:e.target.value})}>
+                  <option>Cabang Utama</option><option>Cabang 2</option>
+                </select>
+              </div>
+            </div>
+            <div style={{ marginTop:12 }}>
+              <label style={S.label}>Catatan</label>
+              <textarea style={{ ...S.input, resize:"vertical", minHeight:60 }} value={editOrder.note||""} onChange={e => setEditOrder({...editOrder,note:e.target.value})}/>
+            </div>
+            <div style={{ marginTop:16, padding:"10px 14px", background:"#fff7ed", borderRadius:10, fontSize:12, color:"#92400e" }}>
+              ⚠️ Perubahan ini akan langsung tersimpan ke database. Pastikan data sudah benar.
+            </div>
+            <div style={{ display:"flex", gap:10, marginTop:16 }}>
+              <button style={{ ...S.btn(), flex:1 }} onClick={() => setEditOrder(null)} disabled={saving}>Batal</button>
+              <button style={{ ...S.btn("primary"), flex:2, opacity:saving?0.7:1 }} onClick={saveEditOrder} disabled={saving}>
+                {saving ? "⏳ Menyimpan…" : "💾 Simpan Perubahan"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 // ── Modal: Order Baru (INSERT ke Supabase dengan mapping snake_case) ──────────
-function NewOrderModal({ S, onClose, customers, inventory, setInventory, showToast, fetchAll }) {
+function NewOrderModal({ S, onClose, customers, inventory, setInventory, showToast, fetchAll, defaultOutlet="Cabang Utama" }) {
   const [form, setForm] = useState({
     customerName:"", phone:"", serviceId:"s1", qty:"",
-    payMethod:"Tunai", payStatus:"Belum Bayar", outlet:"Cabang Utama", note:""
+    payMethod:"Tunai", payStatus:"Belum Bayar", outlet:defaultOutlet, note:""
   });
   const [saving, setSaving] = useState(false);
 
@@ -600,11 +716,16 @@ function NewOrderModal({ S, onClose, customers, inventory, setInventory, showToa
     if (!form.customerName || !form.qty) return showToast("Lengkapi data order", "error");
     setSaving(true);
 
+    // Nomor antrian harian otomatis
+    const todayOrders = await supabase.from('orders').select('id').eq('created_at', today());
+    const queueNum = String((todayOrders.data?.length || 0) + 1).padStart(3, '0');
+    const queueLabel = "A" + queueNum;
     const orderId = "ORD-" + uid();
 
     // Data format untuk layar (camelCase)
     const uiOrder = {
       id:          orderId,
+      queue:       queueLabel,
       customerName:form.customerName,
       phone:       form.phone,
       serviceId:   form.serviceId,
@@ -622,6 +743,7 @@ function NewOrderModal({ S, onClose, customers, inventory, setInventory, showToa
     // Data format untuk database Supabase (snake_case)
     const dbOrder = {
       id:           orderId,
+      queue:        queueLabel,
       customer_name:form.customerName,
       phone:        form.phone,
       service_id:   form.serviceId,
@@ -644,18 +766,18 @@ function NewOrderModal({ S, onClose, customers, inventory, setInventory, showToa
       return;
     }
 
-    // 2. Kurangi stok inventory di Supabase
+    // 2. Kurangi stok inventory otomatis berdasarkan usagePerKg / usagePerPcs
     const qtyFloat = parseFloat(form.qty);
-    const invUpdates = [
-      { id:"i1", delta: qtyFloat * 0.05 },
-      { id:"i2", delta: qtyFloat * 0.03 },
-      { id:"i3", delta: 1 },
-    ];
-    for (const upd of invUpdates) {
-      const item = inventory.find(i => i.id===upd.id);
-      if (item) {
-        const newStock = Math.max(0, item.stock - upd.delta);
-        await supabase.from('inventory').update({ stock: newStock }).eq('id', upd.id);
+    const isPerKg  = service.unit === "kg";  // kiloan pakai usagePerKg, satuan pakai usagePerPcs
+
+    for (const item of inventory) {
+      const usage = isPerKg
+        ? (item.usagePerKg  || 0) * qtyFloat   // misal 0.03 kg deterjen per kg cucian
+        : (item.usagePerPcs || 0) * qtyFloat;  // misal 1 plastik per pcs
+
+      if (usage > 0) {
+        const newStock = Math.max(0, (item.stock || 0) - usage);
+        await supabase.from('inventory').update({ stock: newStock }).eq('id', item.id);
       }
     }
 
@@ -938,7 +1060,7 @@ function Customers({ S, customers, setCustomers, orders, showNewCustomer, setSho
 // ═══════════════════════════════════════════════════════════════════════════════
 //  INVENTORY
 // ═══════════════════════════════════════════════════════════════════════════════
-function Inventory({ S, inventory, setInventory, expenses, setExpenses, showNewExpense, setShowNewExpense, showToast, fetchAll }) {
+function Inventory({ S, inventory, setInventory, expenses, setExpenses, showNewExpense, setShowNewExpense, showToast, fetchAll, isAdmin=true }) {
   const [restockId,  setRestockId]  = useState(null);
   const [restockQty, setRestockQty] = useState("");
   const [expForm,    setExpForm]    = useState({ name:"", amount:"", category:"Utilitas" });
@@ -994,7 +1116,7 @@ function Inventory({ S, inventory, setInventory, expenses, setExpenses, showNewE
                 </div>
                 <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
                   <span style={{ fontSize:11, color:low?"#e53935":"#94a3b8" }}>{low?"⚠️ Stok kritis!":`Min: ${item.minStock} ${item.unit}`}</span>
-                  <button style={{ ...S.btn("ghost"), padding:"4px 10px", fontSize:11 }} onClick={() => setRestockId(item.id)}>+ Restock</button>
+                  {isAdmin && <button style={{ ...S.btn("ghost"), padding:"4px 10px", fontSize:11 }} onClick={() => setRestockId(item.id)}>+ Restock</button>}
                 </div>
               </div>
             );
@@ -1006,7 +1128,7 @@ function Inventory({ S, inventory, setInventory, expenses, setExpenses, showNewE
         <div style={S.card}>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
             <div style={{ fontWeight:800, fontSize:14 }}>💸 Catatan Pengeluaran</div>
-            <button style={{ ...S.btn("primary"), padding:"6px 12px", fontSize:12 }} onClick={() => setShowNewExpense(true)}>+ Tambah</button>
+            {isAdmin && <button style={{ ...S.btn("primary"), padding:"6px 12px", fontSize:12 }} onClick={() => setShowNewExpense(true)}>+ Tambah</button>}
           </div>
           <div style={{ marginBottom:12, padding:"10px 14px", background:"#eff6ff", borderRadius:10, display:"flex", justifyContent:"space-between" }}>
             <span style={{ fontWeight:700, color:"#1e40af" }}>Total Bulan Ini</span>
@@ -1183,6 +1305,269 @@ function Reports({ S, orders, expenses, customers }) {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+//  SETTINGS — Edit Harga Layanan & Kelola Stok Bahan
+// ═══════════════════════════════════════════════════════════════════════════════
+function Settings({ S, showToast, fetchAll }) {
+  // ── State layanan ──────────────────────────────────────────────────────────
+  const DEFAULT_SERVICES = [
+    { id:"s1", name:"Kiloan Reguler",  price:7000,  unit:"kg",  duration:"2-3 Hari" },
+    { id:"s2", name:"Kiloan Express",  price:12000, unit:"kg",  duration:"1 Hari"   },
+    { id:"s3", name:"Dry Clean",       price:35000, unit:"pcs", duration:"3-4 Hari" },
+    { id:"s4", name:"Satuan – Jaket",  price:25000, unit:"pcs", duration:"2 Hari"   },
+    { id:"s5", name:"Satuan – Sepatu", price:30000, unit:"pcs", duration:"2 Hari"   },
+    { id:"s6", name:"Satuan – Tas",    price:40000, unit:"pcs", duration:"3 Hari"   },
+  ];
+
+  const loadServices = () => {
+    try { return JSON.parse(localStorage.getItem('bone_services')) || DEFAULT_SERVICES; }
+    catch { return DEFAULT_SERVICES; }
+  };
+
+  const [services,    setServices]    = useState(loadServices);
+  const [editSvc,     setEditSvc]     = useState(null); // { id, name, price, unit, duration }
+  const [showAddSvc,  setShowAddSvc]  = useState(false);
+  const [newSvc,      setNewSvc]      = useState({ name:"", price:"", unit:"kg", duration:"" });
+
+  // ── State inventory ────────────────────────────────────────────────────────
+  const [inventory,   setInventory]   = useState([]);
+  const [editItem,    setEditItem]    = useState(null);
+  const [showAddItem, setShowAddItem] = useState(false);
+  const [newItem,     setNewItem]     = useState({ name:"", stock:"", unit:"", minStock:"", usagePerKg:"", usagePerPcs:"" });
+  const [saving,      setSaving]      = useState(false);
+
+  useEffect(() => {
+    supabase.from('inventory').select('*').then(({ data }) => { if (data) setInventory(data); });
+  }, []);
+
+  // simpan ke localStorage agar SERVICES seluruh app ikut update
+  const saveServices = (list) => {
+    setServices(list);
+    localStorage.setItem('bone_services', JSON.stringify(list));
+    showToast("Harga layanan berhasil disimpan!");
+  };
+
+  const saveEditSvc = () => {
+    if (!editSvc.name || !editSvc.price) return showToast("Nama & harga wajib diisi", "error");
+    const updated = services.map(s => s.id===editSvc.id ? { ...editSvc, price: parseInt(editSvc.price) } : s);
+    saveServices(updated);
+    setEditSvc(null);
+  };
+
+  const addService = () => {
+    if (!newSvc.name || !newSvc.price) return showToast("Nama & harga wajib diisi", "error");
+    const added = [...services, { id:"s"+uid(), ...newSvc, price:parseInt(newSvc.price) }];
+    saveServices(added);
+    setShowAddSvc(false);
+    setNewSvc({ name:"", price:"", unit:"kg", duration:"" });
+  };
+
+  const deleteSvc = (id) => {
+    if (!window.confirm("Hapus layanan ini?")) return;
+    saveServices(services.filter(s => s.id !== id));
+  };
+
+  // ── Inventory CRUD ─────────────────────────────────────────────────────────
+  const saveEditItem = async () => {
+    if (!editItem.name) return showToast("Nama bahan wajib diisi", "error");
+    setSaving(true);
+    const { error } = await supabase.from('inventory').update({
+      name: editItem.name, stock: parseFloat(editItem.stock)||0,
+      unit: editItem.unit, minStock: parseFloat(editItem.minStock)||5,
+      usagePerKg:  parseFloat(editItem.usagePerKg)||0,
+      usagePerPcs: parseFloat(editItem.usagePerPcs)||0,
+    }).eq('id', editItem.id);
+    if (error) showToast("Gagal simpan: " + error.message, "error");
+    else {
+      const { data } = await supabase.from('inventory').select('*');
+      if (data) setInventory(data);
+      await fetchAll();
+      showToast("Bahan berhasil diupdate!");
+      setEditItem(null);
+    }
+    setSaving(false);
+  };
+
+  const addItem = async () => {
+    if (!newItem.name || !newItem.unit) return showToast("Nama & satuan wajib diisi", "error");
+    setSaving(true);
+    const item = { id:"i"+uid(), name:newItem.name, stock:parseFloat(newItem.stock)||0, unit:newItem.unit, minStock:parseFloat(newItem.minStock)||5, usagePerKg:parseFloat(newItem.usagePerKg)||0, usagePerPcs:parseFloat(newItem.usagePerPcs)||0 };
+    const { error } = await supabase.from('inventory').insert([item]);
+    if (error) showToast("Gagal tambah: " + error.message, "error");
+    else {
+      const { data } = await supabase.from('inventory').select('*');
+      if (data) setInventory(data);
+      await fetchAll();
+      showToast("Bahan baru ditambahkan!");
+      setShowAddItem(false);
+      setNewItem({ name:"", stock:"", unit:"", minStock:"" });
+    }
+    setSaving(false);
+  };
+
+  const deleteItem = async (id) => {
+    if (!window.confirm("Hapus bahan ini?")) return;
+    setSaving(true);
+    await supabase.from('inventory').delete().eq('id', id);
+    const { data } = await supabase.from('inventory').select('*');
+    if (data) setInventory(data);
+    await fetchAll();
+    showToast("Bahan dihapus");
+    setSaving(false);
+  };
+
+  return (
+    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
+
+      {/* ── PANEL KIRI: Harga Layanan ── */}
+      <div style={S.card}>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
+          <div style={{ fontWeight:800, fontSize:15 }}>💰 Harga Layanan</div>
+          <button style={{ ...S.btn("primary"), padding:"6px 12px", fontSize:12 }} onClick={() => setShowAddSvc(true)}>
+            + Tambah
+          </button>
+        </div>
+
+        {services.map(svc => (
+          <div key={svc.id} style={{ marginBottom:10, padding:"12px 14px", background:"#f8fafc", borderRadius:10, border:"1px solid #e2e8f0" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+              <div>
+                <div style={{ fontWeight:700, fontSize:13 }}>{svc.name}</div>
+                <div style={{ fontSize:11, color:"#94a3b8" }}>{svc.unit} · {svc.duration}</div>
+              </div>
+              <div style={{ display:"flex", alignItems:"center", gap:8 }}>
+                <div style={{ fontWeight:900, color:"#1565c0", fontSize:14 }}>{fmt(svc.price)}</div>
+                <button onClick={() => setEditSvc({...svc})} style={{ ...S.btn("ghost"), padding:"4px 8px", fontSize:11 }}>
+                  <Icon path={ICONS.edit} size={12}/> Edit
+                </button>
+                <button onClick={() => deleteSvc(svc.id)} style={{ ...S.btn("danger"), padding:"4px 8px", fontSize:11 }}>
+                  <Icon path={ICONS.trash} size={12}/>
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <div style={{ marginTop:12, padding:"10px 14px", background:"#fffbeb", borderRadius:8, fontSize:12, color:"#92400e" }}>
+          ⚠️ Perubahan harga berlaku untuk order baru. Order lama tidak berubah.
+        </div>
+      </div>
+
+      {/* ── PANEL KANAN: Stok Bahan ── */}
+      <div style={S.card}>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
+          <div style={{ fontWeight:800, fontSize:15 }}>📦 Kelola Stok Bahan</div>
+          <button style={{ ...S.btn("primary"), padding:"6px 12px", fontSize:12 }} onClick={() => setShowAddItem(true)}>
+            + Tambah Bahan
+          </button>
+        </div>
+
+        {inventory.map(item => (
+          <div key={item.id} style={{ marginBottom:10, padding:"12px 14px", background:"#f8fafc", borderRadius:10, border:"1px solid #e2e8f0" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+              <div>
+                <div style={{ fontWeight:700, fontSize:13 }}>{item.name}</div>
+                <div style={{ fontSize:11, color:"#94a3b8" }}>Stok: {item.stock} {item.unit} · Min: {item.minStock||5}</div>
+                <div style={{ fontSize:11, color:"#94a3b8" }}>Per kg: {item.usagePerKg||0} · Per pcs: {item.usagePerPcs||0}</div>
+              </div>
+              <div style={{ display:"flex", gap:6 }}>
+                <button onClick={() => setEditItem({...item})} style={{ ...S.btn("ghost"), padding:"4px 8px", fontSize:11 }}>
+                  <Icon path={ICONS.edit} size={12}/> Edit
+                </button>
+                <button onClick={() => deleteItem(item.id)} style={{ ...S.btn("danger"), padding:"4px 8px", fontSize:11 }}>
+                  <Icon path={ICONS.trash} size={12}/>
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+        {inventory.length === 0 && <div style={{ color:"#94a3b8", fontSize:13 }}>Belum ada bahan</div>}
+      </div>
+
+      {/* ── Modal Edit Harga Layanan ── */}
+      {editSvc && (
+        <div style={S.modal} onClick={e => e.target===e.currentTarget && setEditSvc(null)}>
+          <div style={{ ...S.modalBox, maxWidth:400 }}>
+            <div style={{ fontWeight:900, fontSize:16, marginBottom:16 }}>✏️ Edit Layanan</div>
+            {[["Nama Layanan","name","text"],["Harga (Rp)","price","number"],["Satuan (kg/pcs)","unit","text"],["Estimasi Selesai","duration","text"]].map(([lbl,key,type]) => (
+              <div key={key} style={{ marginBottom:12 }}>
+                <label style={S.label}>{lbl}</label>
+                <input style={S.input} type={type} value={editSvc[key]} onChange={e => setEditSvc({...editSvc, [key]:e.target.value})}/>
+              </div>
+            ))}
+            <div style={{ display:"flex", gap:8, marginTop:16 }}>
+              <button style={{ ...S.btn(), flex:1 }} onClick={() => setEditSvc(null)}>Batal</button>
+              <button style={{ ...S.btn("primary"), flex:2 }} onClick={saveEditSvc}>💾 Simpan</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Modal Tambah Layanan Baru ── */}
+      {showAddSvc && (
+        <div style={S.modal} onClick={e => e.target===e.currentTarget && setShowAddSvc(false)}>
+          <div style={{ ...S.modalBox, maxWidth:400 }}>
+            <div style={{ fontWeight:900, fontSize:16, marginBottom:16 }}>➕ Tambah Layanan Baru</div>
+            {[["Nama Layanan","name","text"],["Harga (Rp)","price","number"],["Satuan (kg/pcs)","unit","text"],["Estimasi Selesai","duration","text"]].map(([lbl,key,type]) => (
+              <div key={key} style={{ marginBottom:12 }}>
+                <label style={S.label}>{lbl}</label>
+                <input style={S.input} type={type} value={newSvc[key]} onChange={e => setNewSvc({...newSvc, [key]:e.target.value})} placeholder={lbl}/>
+              </div>
+            ))}
+            <div style={{ display:"flex", gap:8, marginTop:16 }}>
+              <button style={{ ...S.btn(), flex:1 }} onClick={() => setShowAddSvc(false)}>Batal</button>
+              <button style={{ ...S.btn("primary"), flex:2 }} onClick={addService}>✓ Tambahkan</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Modal Edit Bahan ── */}
+      {editItem && (
+        <div style={S.modal} onClick={e => e.target===e.currentTarget && setEditItem(null)}>
+          <div style={{ ...S.modalBox, maxWidth:400 }}>
+            <div style={{ fontWeight:900, fontSize:16, marginBottom:16 }}>✏️ Edit Bahan</div>
+            {[["Nama Bahan","name","text"],["Stok Saat Ini","stock","number"],["Satuan","unit","text"],["Stok Minimum","minStock","number"],["Pakai per kg cucian (kg/liter/pcs)","usagePerKg","number"],["Pakai per pcs satuan (kg/liter/pcs)","usagePerPcs","number"]].map(([lbl,key,type]) => (
+              <div key={key} style={{ marginBottom:12 }}>
+                <label style={S.label}>{lbl}</label>
+                <input style={S.input} type={type} value={editItem[key]||""} onChange={e => setEditItem({...editItem, [key]:e.target.value})}/>
+              </div>
+            ))}
+            <div style={{ display:"flex", gap:8, marginTop:16 }}>
+              <button style={{ ...S.btn(), flex:1 }} onClick={() => setEditItem(null)} disabled={saving}>Batal</button>
+              <button style={{ ...S.btn("primary"), flex:2, opacity:saving?0.7:1 }} onClick={saveEditItem} disabled={saving}>
+                {saving ? "⏳ Menyimpan…" : "💾 Simpan"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Modal Tambah Bahan Baru ── */}
+      {showAddItem && (
+        <div style={S.modal} onClick={e => e.target===e.currentTarget && setShowAddItem(false)}>
+          <div style={{ ...S.modalBox, maxWidth:400 }}>
+            <div style={{ fontWeight:900, fontSize:16, marginBottom:16 }}>➕ Tambah Bahan Baru</div>
+            {[["Nama Bahan","name","text"],["Stok Awal","stock","number"],["Satuan (kg/liter/pcs)","unit","text"],["Stok Minimum","minStock","number"],["Pakai per kg cucian","usagePerKg","number"],["Pakai per pcs satuan","usagePerPcs","number"]].map(([lbl,key,type]) => (
+              <div key={key} style={{ marginBottom:12 }}>
+                <label style={S.label}>{lbl}</label>
+                <input style={S.input} type={type} value={newItem[key]} onChange={e => setNewItem({...newItem, [key]:e.target.value})} placeholder={lbl}/>
+              </div>
+            ))}
+            <div style={{ display:"flex", gap:8, marginTop:16 }}>
+              <button style={{ ...S.btn(), flex:1 }} onClick={() => setShowAddItem(false)} disabled={saving}>Batal</button>
+              <button style={{ ...S.btn("primary"), flex:2, opacity:saving?0.7:1 }} onClick={addItem} disabled={saving}>
+                {saving ? "⏳ Menyimpan…" : "✓ Tambahkan"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

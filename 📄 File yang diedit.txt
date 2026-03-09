@@ -1,0 +1,24 @@
+Lokasinya di:
+Desktop → bone-laundry → src → App.jsx
+Semua fitur ada di file itu — dashboard, transaksi, pelanggan, inventaris, laporan, login, cetak struk, kirim WA — semuanya dalam 1 file.
+
+🔄 Alur Edit → Online
+Setiap kali mau update fitur, urutannya selalu sama:
+1. Edit file App.jsx di komputer
+2. Test dulu di browser lokal:
+http://localhost:5175/
+3. Kalau sudah oke, upload ke GitHub:
+cd Desktop\bone-laundry
+git add .
+git commit -m "tulis perubahan apa"
+git push
+4. Vercel otomatis update dalam ~1 menit ⚡
+
+💡 Tips Edit
+Kalau mau minta saya ubah sesuatu, cukup bilang misalnya:
+
+"Tambah layanan Setrika saja harga Rp5.000/kg"
+"Ganti nama Cabang 2 jadi Cabang Sudiang"
+"Tambah kolom nomor antrian di transaksi"
+
+Saya langsung buatkan kode barunya, tinggal Anda copy-paste ke App.jsx! 😊
